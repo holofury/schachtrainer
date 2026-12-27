@@ -53,7 +53,7 @@ jobs:
           cache: gradle
       - run: npm ci
       - run: npm run android:sync
-      - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon
         working-directory: android
       - run: mv android/app/build/outputs/apk/debug/app-debug.apk schachtrainer-test.apk
       - uses: actions/upload-artifact@v7
@@ -72,11 +72,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: web
           path: site
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: schachtrainer-test-apk
           path: site
