@@ -1,28 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
-
-async function tapSquare(page: Page, square: string) {
-  const board = page.getByTestId('board')
-  const box = (await board.boundingBox())!
-  const flipped = (await board.getAttribute('data-orientation')) === 'b'
-  const file = square.charCodeAt(0) - 97
-  const rank = Number(square[1]) - 1
-  const column = flipped ? 7 - file : file
-  const row = flipped ? rank : 7 - rank
-  const size = box.width / 8
-  const x = box.x + (column + 0.5) * size
-  const y = box.y + (row + 0.5) * size
-  if (test.info().project.use.hasTouch) await page.touchscreen.tap(x, y)
-  else await page.mouse.click(x, y)
-}
-
-async function play(page: Page, from: string, to: string) {
-  await tapSquare(page, from)
-  await tapSquare(page, to)
-}
+import { play } from './brett'
 
 /** Legt eine fast beendete Partie im Speicher ab und lädt die App neu. */
 async function seed(page: Page, startFen: string) {
-  await page.goto('/')
+  await page.goto('/#/spielen')
   await expect(page.getByRole('heading', { name: 'Neue Partie' })).toBeVisible()
   await page.evaluate(async (fen) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -52,7 +33,7 @@ test('Partie beginnen, neu laden, weiterspielen, aufgeben', async ({ page }) => 
     if (!request.url().startsWith('http://localhost:4173')) external.push(request.url())
   })
 
-  await page.goto('/')
+  await page.goto('/#/spielen')
   await page.getByRole('button', { name: 'Partie starten' }).click()
   await play(page, 'g1', 'f3')
   await expect(rows(page).first()).toContainText('Sf3')
@@ -72,8 +53,22 @@ test('Partie beginnen, neu laden, weiterspielen, aufgeben', async ({ page }) => 
   expect(external.filter((url) => !url.startsWith('data:'))).toEqual([])
 })
 
+test('Hilfen: Figur erklären, Zug kommentieren, Tipp, zurücknehmen', async ({ page }) => {
+  await seed(page, '6k1/5ppp/8/3p4/4N3/8/5PPP/6K1 w - - 0 1')
+  await page.getByRole('button', { name: 'Tipp' }).click()
+  await expect(page.getByTestId('tip')).toContainText('Dein Springer auf e4 ist in Gefahr')
+  await play(page, 'e4', 'f6')
+  await expect(page.getByTestId('piece')).toContainText('Zieht im L')
+  await expect(page.getByTestId('comment')).toContainText('deinen Springer auf f6')
+  await expect(status(page)).toContainText(/Du bist am Zug|Schach!/)
+  await page.getByRole('button', { name: 'Zug zurücknehmen' }).click()
+  await expect(page.getByText('Noch keine Züge.')).toBeVisible()
+  await play(page, 'e4', 'c3')
+  await expect(page.getByTestId('comment')).toContainText('ist jetzt sicher')
+})
+
 test('mit Schwarz beginnt der Computer', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#/spielen')
   await page.getByRole('radio', { name: 'Schwarz' }).check()
   await page.getByRole('button', { name: 'Partie starten' }).click()
   await expect(status(page)).toContainText('Du bist am Zug')
@@ -100,7 +95,7 @@ test('Umwandlung lässt sich abbrechen und auswählen', async ({ page }) => {
 })
 
 test('Oberfläche passt in die Breite und wechselt die Farben', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#/spielen')
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )

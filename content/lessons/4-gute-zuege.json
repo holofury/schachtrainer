@@ -1,0 +1,43 @@
+{
+  "id": "gute-zuege",
+  "title": "Welcher Zug ist sinnvoll?",
+  "units": [
+    {
+      "id": "werte", "title": "Was Figuren wert sind",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/8/8/8/PNBRQ3 w", "text": "Nicht alle Figuren sind gleich stark. Diese Werte helfen dir beim Entscheiden:\n\n• Bauer: 1\n• Springer: 3\n• Läufer: 3\n• Turm: 5\n• Dame: 9\n\nDer König hat keinen Wert, denn er darf nie verloren gehen. Die Zahlen sind eine Faustregel, keine Punkte wie in einem Spielstand." },
+        { "type": "choice", "fen": "8/8/8/8/8/8/8/1R3BN1 w", "prompt": "Was ist zusammen mehr wert: ein Turm oder Läufer und Springer?", "options": ["Der Turm", "Läufer und Springer"], "correct": 1, "success": "3 und 3 sind 6, der Turm zählt 5." },
+        { "type": "move", "fen": "3q2k1/8/8/8/3R1n2/8/8/6K1 w", "accept": ["d4d8"], "prompt": "Dein Turm kann zwei Figuren schlagen. Nimm die wertvollere.", "wrong": { "d4f4": "Der Springer zählt 3. Es gibt etwas Besseres." }, "success": "Die Dame zählt 9, der Springer nur 3." },
+        { "type": "move", "fen": "6k1/5ppp/8/4r3/8/2n5/1B3PPP/6K1 w", "accept": ["b2c3"], "prompt": "Welche Figur kannst du mit dem Läufer schlagen? Achte darauf, was im Weg steht.", "success": "Der Springer war ungeschützt. Und dein Läufer greift jetzt sogar den Turm an." }
+      ]
+    },
+    {
+      "id": "gedeckt", "title": "Gedeckt oder ungedeckt?",
+      "steps": [
+        { "type": "info", "fen": "6k1/8/3p4/4n3/8/8/8/4R1K1 w", "arrows": ["d6e5"], "text": "Eine Figur ist gedeckt, wenn eine eigene Figur zurückschlagen könnte. Der Bauer auf d6 deckt hier den Springer.\n\nSchlägt dein Turm den Springer, schlägt der Bauer deinen Turm. Du gewinnst 3 und verlierst 5. Das lohnt sich nicht." },
+        { "type": "move", "fen": "6k1/3p4/2n5/8/8/2R4n/8/1K6 w", "accept": ["c3h3"], "prompt": "Ein Springer ist gedeckt, der andere nicht. Schlage den ungedeckten.", "wrong": { "c3c6": "Dieser Springer ist gedeckt: Der Bauer auf d7 schlägt deinen Turm zurück." }, "success": "Dieser Springer war ungedeckt. Man sagt auch: Er hängt." },
+        { "type": "move", "fen": "6k1/5ppp/8/3p4/4N3/8/5PPP/6K1 w", "accept": ["e4c3", "e4c5", "e4d2", "e4d6", "e4g3", "e4g5"], "prompt": "Der schwarze Bauer greift deinen Springer an. Bringe ihn auf ein sicheres Feld.", "wrong": { "e4f6": "Dort schlägt ihn der Bauer auf g7. Prüfe immer auch das Zielfeld." }, "hint": "Dein Springer ist noch in Gefahr. Er muss wegziehen.", "success": "Gerettet. Prüfe nach jedem Zug des Gegners: Greift er etwas von mir an?" }
+      ]
+    },
+    {
+      "id": "abtausch", "title": "Lohnt sich der Tausch?",
+      "steps": [
+        { "type": "info", "fen": "5rk1/5pp1/7p/8/8/B7/5PPP/6K1 w", "arrows": ["a3f8", "g8f8"], "text": "Oft wird geschlagen und zurückgeschlagen. Das heißt Abtausch. Zähle vorher: Was bekomme ich, was gebe ich?\n\nHier bekommst du einen Turm (5) und gibst einen Läufer (3). Das lohnt sich, obwohl der Turm gedeckt ist." },
+        { "type": "move", "fen": "5rk1/5pp1/7p/8/8/B7/5PPP/6K1 w", "accept": ["a3f8"], "prompt": "Führe diesen Tausch aus.", "success": "Du gewinnst 5 und gibst 3. Unter dem Strich ein Plus von 2." },
+        { "type": "choice", "fen": "6k1/5ppp/2p5/3b4/8/1Q6/5PPP/6K1 w", "prompt": "Deine Dame kann den Läufer auf d5 schlagen. Lohnt sich das?", "options": ["Ja, der Läufer ist umsonst", "Nein, das kostet die Dame"], "correct": 1, "success": "Der Bauer auf c6 deckt den Läufer. Du bekämst 3 und gäbst 9." },
+        { "type": "choice", "fen": "6k1/5ppp/2p5/3n4/8/1B6/5PPP/6K1 w", "prompt": "Dein Läufer schlägt den Springer auf d5, der Bauer schlägt zurück. Wie ist das Ergebnis?", "options": ["Ausgeglichen", "Gut für Weiß", "Gut für Schwarz"], "correct": 0, "success": "3 gegen 3 ist ein gleichwertiger Tausch. Er ist erlaubt, bringt aber für sich genommen keinen Vorteil." }
+      ]
+    },
+    {
+      "id": "guter-zug", "title": "So findest du einen guten Zug",
+      "steps": [
+        { "type": "info", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "text": "Stelle dir vor jedem Zug drei Fragen:\n\n1. Was droht mein Gegner? Greift er etwas an, droht sogar Matt?\n2. Kann ich etwas gewinnen? Ist eine Figur ungedeckt, kann ich mattsetzen?\n3. Ist mein Zug sicher? Kann meine Figur dort geschlagen werden?\n\nDas allein verhindert die meisten Anfängerfehler." },
+        { "type": "info", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "squares": ["d4", "e4", "d5", "e5"], "text": "Am Anfang droht meist noch nichts. Dann helfen drei Ziele:\n\n• Besetze die Mitte mit einem Bauern. Von dort wirken deine Figuren am weitesten.\n• Hole Springer und Läufer heraus.\n• Bringe deinen König mit der Rochade in Sicherheit." },
+        { "type": "move", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq", "accept": ["e2e4", "d2d4"], "prompt": "Eröffne die Partie: Stelle einen Bauern in die Mitte.", "hint": "Ziehe den Bauern vor deinem König oder deiner Dame zwei Felder vor.", "success": "Ein guter erster Zug. Er besetzt die Mitte und öffnet Wege für Läufer und Dame." },
+        { "type": "move", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq", "accept": ["g1f3", "b1c3", "f1c4"], "prompt": "Hole jetzt einen Springer oder Läufer heraus, am besten in Richtung Mitte.", "wrong": { "d1h5": "Die Dame ist hier zu früh unterwegs. Der Gegner kann sie angreifen und dabei seine Figuren entwickeln.", "g1h3": "Am Rand hat ein Springer wenig Felder. Es gibt ein besseres Feld für ihn.", "b1a3": "Am Rand hat ein Springer wenig Felder. Es gibt ein besseres Feld für ihn." }, "hint": "Gesucht ist ein Springer oder Läufer, der von einem guten Feld aus zur Mitte wirkt.", "success": "Gut. Man nennt das Entwicklung: Jede Figur soll bald mitspielen." },
+        { "type": "move", "fen": "rnbqkb1r/pppp1ppp/8/4p3/4n3/2N5/PPPP1PPP/R1BQKBNR w KQkq", "accept": ["c3e4"], "prompt": "Frage 2: Kannst du hier etwas gewinnen?", "hint": "Sieh dir den schwarzen Springer an. Deckt ihn jemand?", "success": "Der Springer war ungedeckt. Du hast 3 gewonnen und nichts verloren." },
+        { "type": "move", "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/4P2q/2N5/PPPP1PPP/R1BQKBNR w KQkq", "accept": ["d1e2", "d1f3", "g1h3"], "prompt": "Frage 1: Schwarz droht etwas Schlimmes auf f2. Decke dieses Feld mit einer weiteren Figur.", "wrong": { "g1f3": "Das greift die Dame an, aber sie setzt trotzdem auf f2 matt. Erst die Drohung abwehren." }, "hint": "Dame und Läufer zielen beide auf f2. Nur dein König deckt das Feld, das reicht nicht.", "success": "Das Matt ist abgewehrt. Weil du die Drohung gesehen hast, ist die Partie wieder offen." }
+      ]
+    }
+  ]
+}

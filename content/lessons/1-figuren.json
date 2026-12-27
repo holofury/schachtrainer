@@ -1,0 +1,78 @@
+{
+  "id": "figuren",
+  "title": "Das Brett und die Figuren",
+  "units": [
+    {
+      "id": "brett", "title": "Brett und Felder",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/8/8/8/8 w", "squares": ["e4"], "text": "Das Schachbrett hat 64 Felder. Jedes Feld hat einen Namen aus Buchstabe und Zahl.\n\nDie Buchstaben a bis h stehen unten, die Zahlen 1 bis 8 links. Das markierte Feld liegt über dem e und neben der 4. Es heißt also e4." },
+        { "type": "square", "fen": "8/8/8/8/8/8/8/8 w", "prompt": "Tippe auf das Feld c3.", "answer": "c3", "success": "Genau, das ist c3." },
+        { "type": "square", "fen": "8/8/8/8/8/8/8/8 w", "prompt": "Tippe auf das Feld f6.", "answer": "f6", "success": "Richtig, f6." },
+        { "type": "square", "fen": "8/8/8/8/8/8/8/8 w", "prompt": "Tippe auf das Feld h1.", "answer": "h1", "success": "Stimmt. Auf h1 ist aus Sicht von Weiß die Ecke rechts unten. Sie ist immer hell." },
+        { "type": "info", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "text": "So beginnt jede Partie. Außen stehen die Türme, daneben die Springer, dann die Läufer. In der Mitte stehen Dame und König, davor acht Bauern.\n\nDie Dame startet immer auf einem Feld ihrer eigenen Farbe: die weiße auf Hell, die schwarze auf Dunkel. Weiß macht den ersten Zug, danach wird abwechselnd gezogen." },
+        { "type": "square", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "prompt": "Tippe auf den weißen König. Er trägt ein Kreuz.", "answer": "e1", "success": "Richtig. Der König ist die wichtigste Figur. Wer ihn verliert, verliert die Partie." },
+        { "type": "square", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", "prompt": "Tippe auf die schwarze Dame.", "answer": "d8", "success": "Genau, sie steht auf d8. Die weiße Dame steht ihr auf d1 gegenüber." }
+      ]
+    },
+    {
+      "id": "turm", "title": "Der Turm",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/3R4/8/8/8 w", "showMoves": "d4", "text": "Der Turm zieht gerade: nach oben, unten, links oder rechts, so weit er möchte.\n\nDie Punkte zeigen alle Felder, die er von hier erreicht." },
+        { "type": "info", "fen": "8/8/3P4/8/1P1R4/8/8/8 w", "showMoves": "d4", "text": "Der Turm kann nicht über andere Figuren springen. Eigene Figuren versperren ihm den Weg." },
+        { "type": "targets", "fen": "8/8/8/8/P7/8/8/R2N4 w", "piece": "a1", "prompt": "Markiere alle Felder, auf die der Turm auf a1 ziehen kann.", "success": "Richtig. Bauer und Springer begrenzen seinen Weg." },
+        { "type": "targets", "fen": "8/8/8/2P5/8/2R2P2/8/8 w", "piece": "c3", "prompt": "Und jetzt der Turm auf c3: Markiere alle seine Felder.", "success": "Sehr gut, du hast alle vier Richtungen bedacht." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/R7 w", "piece": "a1", "stars": ["h8"], "moves": 2, "prompt": "Bringe den Turm in 2 Zügen zum Stern.", "success": "Genau. Der Turm geht um die Ecke in zwei Zügen." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/R7 w", "piece": "a1", "stars": ["a5", "e5", "e2"], "moves": 3, "prompt": "Sammle alle Sterne in 3 Zügen ein.", "success": "Prima, der Turm sitzt." }
+      ]
+    },
+    {
+      "id": "laeufer", "title": "Der Läufer",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/3B4/8/8/8 w", "showMoves": "d4", "text": "Der Läufer zieht schräg, also diagonal, so weit er möchte. Auch er kann nicht springen." },
+        { "type": "targets", "fen": "8/8/8/4P3/8/2B5/1P6/8 w", "piece": "c3", "prompt": "Markiere alle Felder, auf die der Läufer ziehen kann.", "success": "Richtig. Zwei Wege sind durch eigene Bauern kürzer oder ganz zu." },
+        { "type": "targets", "fen": "8/8/8/8/8/8/8/6B1 w", "piece": "g1", "prompt": "Markiere alle Felder des Läufers auf g1.", "success": "Genau. Vom Rand aus hat er weniger Felder als aus der Mitte." },
+        { "type": "choice", "fen": "8/8/8/8/4P3/8/8/2B5 w", "prompt": "Der Läufer steht auf einem dunklen Feld. Der Bauer steht auf e4, einem hellen Feld. Kann der Läufer jemals auf e4 ziehen, wenn der Bauer weg ist?", "options": ["Ja, mit mehreren Zügen", "Nein, niemals"], "correct": 1, "success": "Ein Läufer bleibt immer auf seiner Feldfarbe. Deshalb hast du zwei: einen für helle und einen für dunkle Felder." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/2B5 w", "piece": "c1", "stars": ["h6", "f8", "a3"], "moves": 3, "prompt": "Sammle alle Sterne in 3 Zügen ein.", "success": "Sehr schön, der Läufer sitzt." }
+      ]
+    },
+    {
+      "id": "dame", "title": "Die Dame",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/3Q4/8/8/8 w", "showMoves": "d4", "text": "Die Dame ist die stärkste Figur. Sie zieht gerade wie ein Turm und schräg wie ein Läufer, so weit sie möchte.\n\nSpringen kann sie nicht." },
+        { "type": "targets", "fen": "8/8/8/8/3P4/P7/8/Q1N5 w", "piece": "a1", "prompt": "Die Dame ist eingeengt. Markiere alle ihre Felder.", "success": "Richtig: gerade und schräg, aber nur bis zur nächsten eigenen Figur." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/3Q4 w", "piece": "d1", "stars": ["d7", "h3", "a3"], "moves": 3, "prompt": "Sammle alle Sterne in 3 Zügen ein.", "success": "Genau. Du hast gerade und schräge Züge gemischt." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/Q7 w", "piece": "a1", "stars": ["g7", "g2", "b2"], "moves": 3, "prompt": "Noch einmal: alle Sterne in 3 Zügen.", "success": "Prima, die Dame sitzt." }
+      ]
+    },
+    {
+      "id": "springer", "title": "Der Springer",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/3N4/8/8/8 w", "showMoves": "d4", "text": "Der Springer zieht in der Form eines L: zwei Felder gerade und dann eins zur Seite.\n\nEin Trick: Er landet immer auf der anderen Feldfarbe. Von einem dunklen Feld springt er auf ein helles." },
+        { "type": "info", "fen": "8/8/8/2PPP3/2PNP3/2PPP3/8/8 w", "showMoves": "d4", "text": "Der Springer darf als einzige Figur über andere springen, über eigene und fremde. Hier ist er eingekreist und kann trotzdem ziehen." },
+        { "type": "targets", "fen": "8/8/8/8/8/8/8/N7 w", "piece": "a1", "prompt": "Markiere alle Felder, auf die der Springer aus der Ecke ziehen kann.", "success": "Richtig, nur zwei. Am Rand ist ein Springer schwach." },
+        { "type": "targets", "fen": "8/8/8/8/4N3/8/8/8 w", "piece": "e4", "prompt": "Jetzt steht er in der Mitte. Markiere alle seine Felder.", "success": "Acht Felder. Darum gehören Springer in die Mitte." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/1N6 w", "piece": "b1", "stars": ["c3", "d5", "f6"], "moves": 3, "prompt": "Sammle alle Sterne in 3 Zügen ein.", "success": "Sehr gut." },
+        { "type": "collect", "fen": "8/8/8/8/8/8/8/1N6 w", "piece": "b1", "stars": ["d4"], "moves": 3, "prompt": "Erreiche den Stern in 3 Zügen. Überlege rückwärts: Von wo aus springt man auf d4?", "success": "Stark, das ist für Anfänger die schwerste Figur." }
+      ]
+    },
+    {
+      "id": "koenig", "title": "Der König",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/3K4/8/8/8 w", "showMoves": "d4", "text": "Der König zieht in jede Richtung, aber immer nur ein Feld." },
+        { "type": "info", "fen": "8/8/8/3r4/8/4K3/8/8 w", "showMoves": "e3", "text": "Der König darf nie auf ein Feld ziehen, das eine gegnerische Figur angreift.\n\nHier beherrscht der schwarze Turm die ganze d-Linie. Eine Linie ist eine Reihe von Feldern von unten nach oben. Der König darf sie nicht betreten." },
+        { "type": "targets", "fen": "8/8/8/8/3r4/8/2K5/8 w", "piece": "c2", "prompt": "Markiere alle Felder, auf die der König ziehen darf. Achte auf den Turm.", "success": "Richtig, die d-Linie ist verboten." },
+        { "type": "targets", "fen": "8/8/8/3k4/8/3K4/8/8 w", "piece": "d3", "prompt": "Auch der andere König greift die Felder um sich herum an. Wohin darf der weiße König?", "success": "Genau. Zwei Könige stehen deshalb nie direkt nebeneinander." }
+      ]
+    },
+    {
+      "id": "bauer", "title": "Der Bauer",
+      "steps": [
+        { "type": "info", "fen": "8/8/8/8/8/8/4P3/8 w", "showMoves": "e2", "text": "Der Bauer zieht nur vorwärts, normalerweise ein Feld. Von seinem Startfeld aus darf er auch zwei Felder gehen.\n\nZurück kann er nie. Überlege dir Bauernzüge deshalb gut." },
+        { "type": "targets", "fen": "8/8/8/8/8/3P4/8/8 w", "piece": "d3", "prompt": "Dieser Bauer hat sein Startfeld schon verlassen. Wohin kann er ziehen?", "success": "Richtig, nur noch ein Feld." },
+        { "type": "info", "fen": "8/8/8/3n1n2/4P3/8/8/8 w", "showMoves": "e4", "text": "Der Bauer schlägt anders, als er zieht: ein Feld schräg nach vorn. Schlagen heißt, eine gegnerische Figur vom Brett zu nehmen und ihren Platz einzunehmen.\n\nGerade nach vorn kann er nicht schlagen." },
+        { "type": "targets", "fen": "8/8/8/3pp3/4P3/8/8/8 w", "piece": "e4", "prompt": "Vor dem Bauern steht ein Gegner, ein anderer steht schräg davor. Wohin kann der weiße Bauer?", "success": "Genau. Der Weg geradeaus ist versperrt, aber auf d5 kann er schlagen." },
+        { "type": "move", "fen": "8/8/8/8/2n1b3/3P4/8/8 w", "accept": ["d3c4", "d3e4"], "prompt": "Schlage mit dem Bauern eine Figur.", "wrong": { "d3d4": "Das ist ein erlaubter Zug, aber er schlägt nichts. Bauern schlagen schräg nach vorn." }, "success": "Richtig, schräg nach vorn." }
+      ]
+    }
+  ]
+}

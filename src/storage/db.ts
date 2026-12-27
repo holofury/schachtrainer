@@ -1,12 +1,14 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import type { UnitProgress } from '../domain/course'
 import type { GameRecord } from '../domain/game'
 
 interface TrainerSchema extends DBSchema {
   games: { key: string; value: GameRecord; indexes: { updatedAt: number } }
+  progress: { key: string; value: UnitProgress }
 }
 
 const NAME = 'schachtrainer'
-const VERSION = 1
+const VERSION = 2
 
 let connection: Promise<IDBPDatabase<TrainerSchema>> | null = null
 
@@ -17,6 +19,7 @@ function open(): Promise<IDBPDatabase<TrainerSchema>> {
       if (oldVersion < 1) {
         db.createObjectStore('games', { keyPath: 'id' }).createIndex('updatedAt', 'updatedAt')
       }
+      if (oldVersion < 2) db.createObjectStore('progress', { keyPath: 'unitId' })
     },
     blocking: (_current, _blocked, event) => (event.target as IDBDatabase).close(),
     terminated: () => {
@@ -39,6 +42,14 @@ export async function loadLatestGame(): Promise<GameRecord | null> {
     .store.index('updatedAt')
     .openCursor(null, 'prev')
   return cursor?.value ?? null
+}
+
+export async function saveProgress(progress: UnitProgress): Promise<void> {
+  await (await open()).put('progress', progress)
+}
+
+export async function loadProgress(): Promise<UnitProgress[]> {
+  return (await open()).getAll('progress')
 }
 
 /** Bittet den Browser, die Daten bei Platzmangel nicht zu löschen. */

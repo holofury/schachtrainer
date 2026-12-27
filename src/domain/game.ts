@@ -1,6 +1,6 @@
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js'
 
-export type Strength = 'leicht' | 'mittel' | 'stark'
+export type Strength = 'einsteiger' | 'leicht' | 'mittel' | 'stark'
 
 export type EndReason =
   | 'matt'
@@ -89,6 +89,18 @@ export function endGame(
     updatedAt: now,
     end: { winner: reason === 'aufgabe' ? opponent : null, reason },
   }
+}
+
+/**
+ * Nimmt den letzten eigenen Zug samt Antwort zurück, auch nach Matt oder Remis.
+ * Liefert null, wenn es keinen eigenen Zug gibt oder die Partie aufgegeben wurde.
+ */
+export function takeBack(game: GameRecord, now = Date.now()): GameRecord | null {
+  if (game.end?.reason === 'aufgabe' || game.end?.reason === 'abgebrochen') return null
+  const history = replay(game).history({ verbose: true })
+  const index = history.findLastIndex((move) => move.color === game.playerColor)
+  if (index < 0) return null
+  return { ...game, moves: game.moves.slice(0, index), end: null, updatedAt: now }
 }
 
 export function legalDestinations(chess: Chess): Map<Square, Square[]> {

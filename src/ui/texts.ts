@@ -1,5 +1,12 @@
 import type { Color } from 'chess.js'
-import type { GameEnd } from '../domain/game'
+import type { GameEnd, Strength } from '../domain/game'
+
+export const STRENGTH_LABEL: Record<Strength, string> = {
+  einsteiger: 'Einsteiger',
+  leicht: 'Leicht',
+  mittel: 'Mittel',
+  stark: 'Stark',
+}
 
 export const colorLabel = (color: Color) => (color === 'w' ? 'Weiß' : 'Schwarz')
 

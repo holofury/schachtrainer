@@ -1,11 +1,13 @@
 import type { Color } from 'chess.js'
 import { useState } from 'react'
 import type { Strength } from '../domain/game'
+import { STRENGTH_LABEL } from './texts'
 
-const STRENGTHS: { value: Strength; label: string; hint: string }[] = [
-  { value: 'leicht', label: 'Leicht', hint: 'Der Computer macht oft Fehler.' },
-  { value: 'mittel', label: 'Mittel', hint: 'Der Computer macht eher kleine Fehler.' },
-  { value: 'stark', label: 'Stark', hint: 'Für Anfänger kaum zu schlagen.' },
+const STRENGTHS: { value: Strength; hint: string }[] = [
+  { value: 'einsteiger', hint: 'Der Computer macht viele Fehler. Gut für deine ersten Partien.' },
+  { value: 'leicht', hint: 'Der Computer macht oft Fehler.' },
+  { value: 'mittel', hint: 'Der Computer macht eher kleine Fehler.' },
+  { value: 'stark', hint: 'Für Anfänger kaum zu schlagen.' },
 ]
 
 type ColorChoice = Color | 'zufall'
@@ -25,7 +27,7 @@ interface Props {
 
 export function NewGameForm({ replacesGame, onStart, onCancel }: Props) {
   const [color, setColor] = useState<ColorChoice>('w')
-  const [strength, setStrength] = useState<Strength>('leicht')
+  const [strength, setStrength] = useState<Strength>('einsteiger')
 
   return (
     <form
@@ -53,14 +55,14 @@ export function NewGameForm({ replacesGame, onStart, onCancel }: Props) {
       </fieldset>
       <fieldset>
         <legend>Gegner</legend>
-        <div className="choices">
-          {STRENGTHS.map(({ value, label }) => (
+        <div className="choices two">
+          {STRENGTHS.map(({ value }) => (
             <label key={value}>
               <input
                 type="radio" name="strength" checked={strength === value}
                 onChange={() => setStrength(value)}
               />
-              <span>{label}</span>
+              <span>{STRENGTH_LABEL[value]}</span>
             </label>
           ))}
         </div>

@@ -1,0 +1,33 @@
+{
+  "id": "sonderzuege",
+  "title": "Die drei Sonderzüge",
+  "units": [
+    {
+      "id": "rochade", "title": "Die Rochade",
+      "steps": [
+        { "type": "info", "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K", "arrows": ["e1g1", "h1f1"], "text": "Bei der Rochade ziehst du König und Turm in einem einzigen Zug. Der König geht zwei Felder zum Turm hin, und der Turm springt auf die andere Seite des Königs.\n\nSo kommt dein König in Sicherheit und der Turm ins Spiel. In der App ziehst du dafür einfach den König zwei Felder zur Seite." },
+        { "type": "move", "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq", "accept": ["e1g1"], "prompt": "Bringe deinen König mit der kurzen Rochade in Sicherheit.", "hint": "Ziehe den König von e1 nach g1.", "success": "Der König steht jetzt geschützt hinter seinen Bauern." },
+        { "type": "move", "fen": "r3kbnr/pppq1ppp/2npb3/4p3/4P3/2NPB3/PPPQ1PPP/R3KBNR w KQkq", "accept": ["e1c1"], "prompt": "Auf der anderen Seite gibt es die lange Rochade. Führe sie aus.", "hint": "Auch hier geht der König genau zwei Felder, diesmal nach links.", "success": "Richtig. Der Turm landet dabei auf d1." },
+        { "type": "info", "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K", "text": "Rochieren darfst du nur, wenn:\n\n• König und Turm noch nie gezogen haben\n• keine Figur zwischen ihnen steht\n• der König nicht im Schach steht\n• der König nicht über ein angegriffenes Feld zieht oder darauf landet" },
+        { "type": "choice", "fen": "4k3/8/8/8/2b5/8/6PP/4K2R w K", "fact": "keine-rochade", "prompt": "Darf Weiß hier rochieren? Achte auf den Läufer.", "options": ["Ja", "Nein"], "correct": 1, "success": "Der Läufer greift f1 an. Über dieses Feld müsste der König ziehen." },
+        { "type": "choice", "fen": "4k3/8/8/3b4/8/8/7P/4K2R w K", "fact": "rochade", "prompt": "Und hier? Der Läufer greift den Turm an.", "options": ["Ja", "Nein"], "correct": 0, "success": "Der Turm darf angegriffen sein. Nur der Weg des Königs muss sicher sein." }
+      ]
+    },
+    {
+      "id": "umwandlung", "title": "Die Umwandlung",
+      "steps": [
+        { "type": "info", "fen": "8/4P3/8/8/8/8/k7/6K1 w", "arrows": ["e7e8"], "text": "Erreicht ein Bauer die letzte Reihe, verwandelt er sich sofort in eine andere Figur: Dame, Turm, Läufer oder Springer.\n\nMeist wählt man die Dame, weil sie am stärksten ist. So kann ein kleiner Bauer die Partie entscheiden." },
+        { "type": "move", "fen": "8/P7/8/8/8/7k/8/K7 w", "accept": ["a7a8q"], "prompt": "Verwandle den Bauern in die stärkste Figur.", "wrong": { "a7a8r": "Ein Turm ist gut, aber es gibt eine stärkere Figur.", "a7a8b": "Mit einem Läufer allein kannst du nicht gewinnen. Nimm die stärkste Figur.", "a7a8n": "Mit einem Springer allein kannst du nicht gewinnen. Nimm die stärkste Figur." }, "success": "Eine neue Dame. Damit ist die Partie fast gewonnen." },
+        { "type": "move", "fen": "8/5P1k/5K2/8/8/8/8/8 w", "accept": ["f7f8r"], "prompt": "Vorsicht, hier lauert ein Patt. In welche Figur verwandelst du den Bauern?", "wrong": { "f7f8q": "Mit der Dame hat der schwarze König kein Feld mehr und steht nicht im Schach. Das ist Patt, also unentschieden." }, "hint": "Schwarz muss noch ein Feld haben. Welche starke Figur lässt h6 frei?", "success": "Der Turm lässt dem König das Feld h6. So gewinnst du trotzdem." }
+      ]
+    },
+    {
+      "id": "en-passant", "title": "En passant",
+      "steps": [
+        { "type": "info", "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6", "arrows": ["d7d5", "e5d6"], "text": "En passant ist Französisch und heißt „im Vorbeigehen“. Es ist die seltsamste Regel im Schach.\n\nEin gegnerischer Bauer ist gerade zwei Felder vorgerückt und steht direkt neben deinem Bauern. Dann darfst du ihn schlagen, als wäre er nur ein Feld gegangen. Dein Bauer zieht schräg, der gegnerische verschwindet." },
+        { "type": "move", "fen": "4k3/8/8/2pP4/8/8/8/4K3 w - c6", "accept": ["d5c6"], "prompt": "Schwarz ist gerade von c7 nach c5 gezogen. Schlage den Bauern en passant.", "hint": "Dein Bauer zieht auf das Feld, das der schwarze Bauer übersprungen hat.", "success": "Richtig. Der Bauer auf c5 ist weg, obwohl du auf c6 gelandet bist." },
+        { "type": "choice", "fen": "4k3/8/8/3Pp3/8/8/8/4K3 w", "fact": "kein-en-passant", "prompt": "Der schwarze Bauer steht schon seit mehreren Zügen auf e5. Darfst du ihn jetzt noch en passant schlagen?", "options": ["Ja", "Nein"], "correct": 1, "success": "Das geht nur sofort im nächsten Zug nach dem Doppelschritt. Danach ist die Chance vorbei." }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 # Schachtrainer für Anfänger: Plan
 
-Stand: 27.12.2026. Status: **Freigegeben am 27.12.2026.** Etappe 1 ist umgesetzt und wartet auf das OK von Maik.
+Stand: 27.12.2026. Status: **Freigegeben am 27.12.2026.** Etappe 1 und 2 sind umgesetzt, Etappe 2 wartet auf das OK von Maik.
 
 ## 1. Entscheidungen von Maik
 
 - Das Repository darf öffentlich sein. Die Web-App läuft über GitHub Pages.
 - Hauptgerät ist ein Android-Handy mit der APK, ab und zu der PC. Der Fortschritt wandert nur per Export und Import zwischen den Geräten.
 - Die App steht unter der GPL-3.0.
+- Rückmeldung nach Etappe 1: Lernen kommt vor dem Spielen. Zuerst die Gangart der Figuren, dann, wann welcher Zug sinnvoll ist. Etappe 2 wurde deshalb umgebaut.
 
 ## 2. Technische Entscheidungen
 
@@ -67,20 +68,21 @@ Nach jeder Etappe: Tests, Prüfung im Browser, Commit, kurze Ausprobierliste fü
 Projekt, CLAUDE.md, Brett, Umwandlungsdialog, Stockfish im Worker, vollständige Partie mit vorläufiger Spielstärke, automatische Speicherung, Hell und Dunkel, deutsche Notation. Dazu ein erster APK-Testbuild über GitHub Actions.
 **Fertig, wenn** du eine Partie bis Matt oder Remis spielst, die Seite mittendrin neu lädst und weiterspielen kannst.
 
-### Etappe 2: Lektionen 1 bis 3 und Spielstufen
-Lektionsformat, Lektionsansicht, drei Lektionen mit je 5 bis 10 Übungen, automatische Inhaltsprüfung, acht Stufen, Hilfen (legale Züge, bedrohte Figuren, Zurücknehmen).
-**Fertig, wenn** jede Übung die Prüfung besteht und die Stufen im Selbstspiel richtig geordnet sind.
+### Etappe 2: Erst lernen, dann spielen
+Startseite mit Lernpfad und gespeichertem Lernstand. Lektionen 1 bis 3 sowie die vorgezogene Lektion 4 „Welcher Zug ist sinnvoll?“, zusammen 18 kurze Kapitel. Beim Spielen: Erklärung jeder angetippten Figur, Kommentar zum eigenen Zug, Tipp, rote Markierung gefährdeter Figuren, Zurücknehmen und die Stufe „Einsteiger“.
+**Fertig, wenn** jede Übung die automatische Prüfung besteht und sich jedes Kapitel im Browser durchspielen lässt.
 
-### Etappe 3: Taktikaufgaben
+### Etappe 3: Spielstufen und Taktikaufgaben
+Acht Spielstufen statt der vorläufigen vier, im Selbstspiel auf ihre Reihenfolge geprüft.
 Skript, das die Datenbank als Stream liest und etwa 4.000 Aufgaben nach Thema und Schwierigkeit auswählt, Aufgabenansicht, angepasste Schwierigkeit, Wiederholung in wachsenden Abständen. Bei Mattaufgaben zählt jeder Zug, der matt setzt.
 **Fertig, wenn** falsch gelöste Aufgaben planmäßig wiederkommen und die Engine alle ausgewählten Lösungen bestätigt hat.
 
 ### Etappe 4: Coach und Partieanalyse
-Warnung vor groben Fehlern, Hinweise in drei Stufen, höchstens drei lehrreiche Momente je Partie mit Nachspielen, PGN-Import und -Export.
+Warnung vor groben Fehlern schon vor dem Zug und mit Engine geprüft, Hinweise in drei Stufen, höchstens drei lehrreiche Momente je Partie mit Nachspielen, PGN-Import und -Export.
 **Fertig, wenn** die Fehlererkennung eine Sammlung von Teststellungen besteht, auch solche, in denen sie bewusst keinen Grund nennen darf.
 
-### Etappe 5: Lektionen 4 bis 8, Tagestraining, Fortschritt
-Fünf Lektionen, „Heute trainieren“ mit etwa 15 Minuten, Übersicht über Lektionen, Taktikthemen und Fehlerarten, JSON-Export und -Import.
+### Etappe 5: Lektionen 5 bis 8, Tagestraining, Fortschritt
+Vier Lektionen, „Heute trainieren“ mit etwa 15 Minuten, Übersicht über Lektionen, Taktikthemen und Fehlerarten, JSON-Export und -Import.
 **Fertig, wenn** ein Export auf einem zweiten Gerät denselben Stand herstellt.
 
 ### Etappe 6: PWA, APK und Feinschliff

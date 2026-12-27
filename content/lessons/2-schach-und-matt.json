@@ -1,0 +1,47 @@
+{
+  "id": "schach-und-matt",
+  "title": "Schlagen, Schach und Matt",
+  "units": [
+    {
+      "id": "schlagen", "title": "Schlagen",
+      "steps": [
+        { "type": "info", "fen": "8/8/5n2/8/3B4/8/8/8 w", "arrows": ["d4f6"], "text": "Wenn deine Figur auf ein Feld ziehen kann, auf dem eine gegnerische Figur steht, darfst du diese schlagen. Sie kommt vom Brett und deine Figur nimmt ihren Platz ein.\n\nSchlagen ist erlaubt, aber keine Pflicht." },
+        { "type": "targets", "fen": "8/8/1p6/8/1R2n3/8/1P6/8 w", "piece": "b4", "prompt": "Markiere alle Felder des Turms, auch die, auf denen er schlagen kann.", "success": "Richtig. Bei einer gegnerischen Figur endet der Weg auf ihrem Feld, dahinter geht es nicht weiter." },
+        { "type": "collect", "fen": "8/3p3p/8/8/3R4/8/7p/8 w", "piece": "d4", "stars": ["d7", "h7", "h2"], "moves": 3, "prompt": "Schlage mit dem Turm alle drei Bauern in 3 Zügen. Sie ziehen in dieser Übung nicht.", "success": "Alle eingesammelt." },
+        { "type": "collect", "fen": "8/8/2p5/4p3/3N2p1/8/8/8 w", "piece": "d4", "stars": ["c6", "e5", "g4"], "moves": 3, "prompt": "Und nun mit dem Springer: alle drei Bauern in 3 Zügen.", "success": "Sehr gut geplant." }
+      ]
+    },
+    {
+      "id": "schach", "title": "Schach",
+      "steps": [
+        { "type": "info", "fen": "4k3/8/8/8/8/8/8/4R1K1 b", "arrows": ["e1e8"], "text": "Schach bedeutet: Der König wird angegriffen. Der Turm könnte ihn im nächsten Zug schlagen.\n\nWer im Schach steht, muss sofort etwas dagegen tun. Andere Züge sind dann nicht erlaubt." },
+        { "type": "move", "fen": "4k3/8/8/8/8/8/3R4/6K1 w", "accept": ["d2e2"], "prompt": "Greife den schwarzen König mit dem Turm an, ohne den Turm zu verlieren.", "wrong": { "d2d8": "Das ist zwar Schach, aber der König steht direkt daneben und schlägt den Turm." }, "success": "Schach aus sicherer Entfernung. Der König kann den Turm nicht schlagen." },
+        { "type": "info", "fen": "4k3/8/8/8/8/8/8/4R1K1 b", "text": "Gegen ein Schach gibt es drei Mittel:\n\n1. Der König weicht aus.\n2. Eine Figur stellt sich dazwischen.\n3. Die angreifende Figur wird geschlagen.\n\nProbiere alle drei aus." },
+        { "type": "move", "fen": "4r1k1/8/8/8/8/8/3P1P2/4K3 w", "accept": ["e1d1", "e1f1"], "prompt": "Dein König steht im Schach. Weiche aus.", "success": "Der König hat die Linie des Turms verlassen und ist sicher." },
+        { "type": "move", "fen": "4r1k1/8/8/8/8/8/3P1P2/3QKB2 w", "accept": ["f1e2"], "prompt": "Diesmal kann der König nicht weg. Stelle eine passende Figur dazwischen.", "wrong": { "d1e2": "Das stoppt das Schach, kostet aber deine Dame. Nimm eine weniger wertvolle Figur." }, "success": "Der Läufer schützt den König, und der König deckt den Läufer." },
+        { "type": "move", "fen": "6k1/8/8/4r3/8/2B5/7P/4K3 w", "accept": ["c3e5"], "prompt": "Beseitige den Angreifer.", "hint": "Dein König könnte auch weglaufen. Aber eine deiner Figuren kann den Turm schlagen.", "success": "Das ist das beste Mittel, wenn es geht: Das Schach ist weg und du hast einen Turm gewonnen." }
+      ]
+    },
+    {
+      "id": "matt", "title": "Schachmatt",
+      "steps": [
+        { "type": "info", "fen": "4R1k1/5ppp/8/8/8/8/8/6K1 b", "arrows": ["e8g8"], "text": "Schachmatt ist das Ziel des Spiels: Der König steht im Schach und keines der drei Mittel hilft mehr.\n\nHier greift der Turm an. Der König kann nicht zur Seite, weil der Turm die ganze Reihe beherrscht, und seine eigenen Bauern versperren den Weg nach vorn. Weiß hat gewonnen." },
+        { "type": "choice", "fen": "4R1k1/5pp1/7p/8/8/8/8/6K1 b", "fact": "schach", "prompt": "Schwarz ist am Zug. Ist das schon Schachmatt?", "options": ["Ja, Schachmatt", "Nein, nur Schach"], "correct": 1, "success": "Der König kann nach h7 fliehen, denn der Bauer hat Platz gemacht." },
+        { "type": "move", "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w", "goal": "matt", "prompt": "Setze in einem Zug matt.", "hint": "Der König ist hinter seinen eigenen Bauern eingesperrt. Welche Reihe ist offen?", "success": "Dieses Muster heißt Grundreihenmatt. Es kommt sehr oft vor." },
+        { "type": "move", "fen": "7k/1R6/8/8/8/8/8/R5K1 w", "goal": "matt", "prompt": "Ein Turm sperrt schon die siebte Reihe. Setze matt.", "hint": "Der zweite Turm muss den König auf der letzten Reihe angreifen.", "success": "Die Türme arbeiten zusammen: Einer sperrt, einer greift an." },
+        { "type": "move", "fen": "7k/8/5K2/8/8/8/6Q1/8 w", "goal": "matt", "prompt": "Setze mit der Dame matt. Dein König hilft dabei.", "hint": "Die Dame darf direkt neben den schwarzen König, wenn dein König sie beschützt.", "success": "Der schwarze König darf die Dame nicht schlagen, weil dein König sie deckt." },
+        { "type": "move", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq", "goal": "matt", "prompt": "Jetzt eine echte Partiestellung. Finde das Matt in einem Zug.", "hint": "Dame und Läufer greifen beide das Feld f7 an.", "success": "Das ist das Schäfermatt. Merke dir f7, dann fällst du selbst auch nicht darauf herein." }
+      ]
+    },
+    {
+      "id": "patt", "title": "Patt und Remis",
+      "steps": [
+        { "type": "info", "fen": "7k/5Q2/6K1/8/8/8/8/8 b", "text": "Remis heißt Unentschieden. Die wichtigste Falle dabei ist das Patt.\n\nSchwarz ist am Zug, steht nicht im Schach, hat aber keinen erlaubten Zug mehr. Das ist Patt und damit unentschieden, obwohl Weiß eine ganze Dame mehr hat." },
+        { "type": "choice", "fen": "k7/1Q6/1K6/8/8/8/8/8 b", "fact": "matt", "prompt": "Schwarz ist am Zug. Was ist das?", "options": ["Schachmatt", "Patt"], "correct": 0, "success": "Der König wird angegriffen und kann nicht weg. Also Matt." },
+        { "type": "choice", "fen": "k7/2Q5/8/1K6/8/8/8/8 b", "fact": "patt", "prompt": "Und hier? Schwarz ist wieder am Zug.", "options": ["Schachmatt", "Patt"], "correct": 1, "success": "Niemand greift den König an, aber er hat kein erlaubtes Feld. Also Patt." },
+        { "type": "move", "fen": "7k/8/6K1/8/8/8/5Q2/8 w", "goal": "matt", "prompt": "Setze matt, und vermeide das Patt.", "wrong": { "f2f7": "Das ist Patt! Der König steht nicht im Schach und kann nicht ziehen. Die Partie wäre unentschieden." }, "hint": "Dein Zug muss den König angreifen.", "success": "Genau. Mit großem Vorteil lohnt immer die Frage: Hat der Gegner noch einen Zug?" },
+        { "type": "info", "fen": "8/8/4k3/8/8/3K4/8/8 w", "text": "Eine Partie endet außerdem unentschieden, wenn:\n\n• keine Seite mehr genug Figuren zum Mattsetzen hat, zum Beispiel König gegen König\n• dieselbe Stellung zum dritten Mal entsteht\n• 50 Züge lang kein Bauer zieht und nichts geschlagen wird" }
+      ]
+    }
+  ]
+}

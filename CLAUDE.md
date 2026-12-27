@@ -16,9 +16,11 @@ Offline-Web-App auf Deutsch, mit der ein Anfänger Schach lernt. Anforderungen, 
 ## Architektur
 
 - `src/domain`: reine Logik ohne React und ohne Browser-APIs. `GameRecord` speichert Züge als UCI, die Stellung entsteht immer durch Nachspielen mit chess.js.
+- `content/lessons`: Lektionen als JSON, das Format beschreibt `src/domain/lesson.ts`. `lesson.test.ts` prüft Legalität, Zugzahlen und Lösungen, auch mit Stockfish.
+- `src/domain/facts.ts` leitet überprüfbare Fakten aus einer Stellung ab, `src/explain` macht daraus Text. Neue Erklärungen brauchen immer einen Fakt.
 - `src/engine`: `Engine` arbeitet Suchen streng nacheinander ab. `browser.ts` verbindet sie mit dem Web Worker, Tests nutzen andere Transporte. `opponent.ts` wählt Computerzüge.
 - `src/storage`: IndexedDB über idb. Bei Schemaänderungen `VERSION` erhöhen und einen neuen Schritt in `upgrade` ergänzen, bestehende Schritte nie ändern.
-- `src/ui`: React. `Board.tsx` ist die einzige Stelle, die chessground kennt. `useGame.ts` hält den Partiezustand.
+- `src/ui`: React. `Board.tsx` ist die einzige Stelle, die chessground kennt. Seiten liegen im URL-Hash (`useRoute.ts`). `useGame.ts` hält den Partiezustand.
 - `android`: von Capacitor erzeugtes Projekt, `dist` wird beim Sync hineinkopiert.
 
 ## Konventionen

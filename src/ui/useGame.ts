@@ -1,6 +1,6 @@
 import type { Color } from 'chess.js'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { endGame, newGame, playMove, replay, type GameRecord, type Strength } from '../domain/game'
+import { endGame, newGame, playMove, replay, takeBack, type GameRecord, type Strength } from '../domain/game'
 import { getEngine } from '../engine/browser'
 import { chooseMove } from '../engine/opponent'
 import { loadLatestGame, requestPersistence, saveGame } from '../storage/db'
@@ -87,6 +87,13 @@ export function useGame() {
     [game, update],
   )
 
+  const undo = useCallback(() => {
+    const previous = game ? takeBack(game) : null
+    if (!previous) return
+    setEngineError(false)
+    update(previous)
+  }, [game, update])
+
   const resign = useCallback(() => {
     if (game) update(endGame(game, 'aufgabe'))
   }, [game, update])
@@ -98,6 +105,6 @@ export function useGame() {
 
   return {
     loading, game, chess, computerToMove, engineError, storageError,
-    start, move, resign, retryEngine,
+    start, move, undo, resign, retryEngine,
   }
 }

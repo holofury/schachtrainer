@@ -2,7 +2,7 @@
 
 Persönlicher Schachtrainer für Anfänger. Läuft vollständig auf dem eigenen Gerät, ohne Konto und ohne Server.
 
-**Stand:** Etappe 1 von 6. Du kannst eine vollständige Partie gegen den Computer spielen, sie wird automatisch gespeichert. Den weiteren Ablauf beschreibt [PLAN.md](PLAN.md).
+**Stand:** Etappe 2 von 6. Der Lernpfad beginnt ohne Vorwissen beim Brett und der Gangart jeder Figur. Danach kannst du gegen den Computer spielen, mit Erklärungen, Tipps und Warnungen. Den weiteren Ablauf beschreibt [PLAN.md](PLAN.md).
 
 ## Lokal starten
 
@@ -17,7 +17,7 @@ npm run dev
 
 Jeder Stand auf `main` erzeugt über GitHub Actions eine Test-APK. Sie liegt neben der Web-App unter `schachtrainer-test.apk` und als Artefakt beim jeweiligen Lauf.
 
-Die Test-APK ist noch nicht dauerhaft signiert. Vor der Installation einer neueren Version muss man die alte deinstallieren, dabei gehen gespeicherte Partien verloren. Die fest signierte APK und die Installation als PWA folgen in Etappe 6.
+Die Test-APK ist noch nicht dauerhaft signiert. Vor der Installation einer neueren Version muss man die alte deinstallieren, dabei gehen Lernstand und Partien verloren. Die fest signierte APK und die Installation als PWA folgen in Etappe 6.
 
 ## Bibliotheken und Lizenzen
 

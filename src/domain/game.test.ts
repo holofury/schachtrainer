@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  endGame, legalDestinations, needsPromotion, newGame, playMove, replay, type GameRecord,
+  endGame, legalDestinations, needsPromotion, newGame, playMove, replay, takeBack, type GameRecord,
 } from './game'
 
 function play(moves: string, startFen?: string): GameRecord {
@@ -61,5 +61,18 @@ describe('Partie', () => {
     const over = endGame(newGame('b', 'leicht'), 'aufgabe')
     expect(over.end).toEqual({ winner: 'w', reason: 'aufgabe' })
     expect(playMove(over, 'e2e4')).toBeNull()
+  })
+
+  it('nimmt den eigenen Zug mit oder ohne Antwort zurück', () => {
+    expect(takeBack(play('e2e4 e7e5'))?.moves).toEqual([])
+    expect(takeBack(play('e2e4 e7e5 g1f3'))?.moves).toEqual(['e2e4', 'e7e5'])
+    expect(takeBack({ ...play('e2e4 e7e5'), playerColor: 'b' })?.moves).toEqual(['e2e4'])
+    expect(takeBack({ ...play('e2e4'), playerColor: 'b' })).toBeNull()
+  })
+
+  it('macht ein Matt rückgängig, aber keine Aufgabe', () => {
+    const mated = play('f2f3 e7e5 g2g4 d8h4')
+    expect(takeBack(mated)).toMatchObject({ moves: ['f2f3', 'e7e5'], end: null })
+    expect(takeBack(endGame(play('e2e4'), 'aufgabe'))).toBeNull()
   })
 })
