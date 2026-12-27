@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Schachtrainer</string>
+    <string name="title_activity_main">Schachtrainer</string>
+    <string name="package_name">de.holofury.schachtrainer</string>
+    <string name="custom_url_scheme">de.holofury.schachtrainer</string>
+</resources>

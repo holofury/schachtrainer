@@ -1,0 +1,9 @@
+node_modules
+dist
+public/engine
+test-results
+playwright-report
+*.tsbuildinfo
+.DS_Store
+*.keystore
+*.jks
