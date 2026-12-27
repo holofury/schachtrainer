@@ -21,13 +21,16 @@ export function useProgress() {
     }
   }, [])
 
-  const save = useCallback((entry: UnitProgress) => {
+  /** Erfüllt sich, sobald gespeichert ist oder das Speichern gescheitert ist. */
+  const save = useCallback(async (entry: UnitProgress) => {
     setProgress((current) => new Map(current).set(entry.unitId, entry))
-    saveProgress(entry).then(
-      () => setFailed(false),
-      () => setFailed(true),
-    )
     void requestPersistence().catch(() => undefined)
+    try {
+      await saveProgress(entry)
+      setFailed(false)
+    } catch {
+      setFailed(true)
+    }
   }, [])
 
   return { progress, failed, save }

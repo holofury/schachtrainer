@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { UNITS, type UnitProgress } from '../domain/course'
 import type { Unit } from '../domain/lesson'
 import { ExerciseView } from './ExerciseView'
@@ -6,7 +6,7 @@ import { ExerciseView } from './ExerciseView'
 interface Props {
   unit: Unit
   saved: UnitProgress | undefined
-  onSave(progress: UnitProgress): void
+  onSave(progress: UnitProgress): Promise<void>
 }
 
 /** Ein Kapitel. Beim Wechsel des Kapitels per key neu einhängen. */
@@ -16,6 +16,7 @@ export function UnitPage({ unit, saved, onSave }: Props) {
   )
   const [mistakes, setMistakes] = useState(() => (saved?.completedAt ? 0 : (saved?.mistakes ?? 0)))
   const [finished, setFinished] = useState(false)
+  const saving = useRef(false)
 
   const onMistake = useCallback(() => setMistakes((value) => value + 1), [])
 
@@ -56,16 +57,20 @@ export function UnitPage({ unit, saved, onSave }: Props) {
     )
   }
 
-  const next = () => {
+  // Erst speichern, dann weiter: Was man sieht, übersteht auch sofortiges Schließen.
+  const next = async () => {
+    if (saving.current) return
+    saving.current = true
     const step = index + 1
     const done = step >= unit.steps.length
-    onSave({
+    await onSave({
       unitId: unit.id,
       step: done ? 0 : step,
       mistakes,
       // Ein einmal geschafftes Kapitel bleibt beim Wiederholen geschafft.
       completedAt: done ? Date.now() : (saved?.completedAt ?? null),
     })
+    saving.current = false
     if (done) setFinished(true)
     else setIndex(step)
   }
@@ -82,7 +87,7 @@ export function UnitPage({ unit, saved, onSave }: Props) {
           step={unit.steps[index]!}
           isLast={index === unit.steps.length - 1}
           onMistake={onMistake}
-          onNext={next}
+          onNext={() => void next()}
         />
       </main>
     </>
